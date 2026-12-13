@@ -102,39 +102,25 @@ function ServicesSection() {
           {site.services.map((service) => (
             <div
               key={service.id}
-              className="group grid gap-4 border-t border-line py-7 transition-colors hover:bg-bg-elev/40 md:grid-cols-12 md:items-start md:gap-8 md:px-2"
+              className="group grid gap-4 border-t border-line py-7 transition-colors hover:bg-bg-elev/40 md:grid-cols-12 md:items-center md:gap-8 md:px-2"
             >
               <div className="md:col-span-1">
                 <span className="font-mono text-sm text-muted">
-                  {service.id}
+                  {service.id}/
                 </span>
               </div>
               <div className="md:col-span-4">
-                <h3 className="flex items-center gap-2 text-2xl text-fg">
-                  {service.title}
-                  <ArrowIcon className="text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
-                </h3>
-                <p className="mt-2 font-mono text-xs tracking-wide text-muted">
-                  {service.description}
-                </p>
+                <h3 className="text-2xl text-fg">{service.title}</h3>
               </div>
-              <div className="md:col-span-4">
+              <div className="md:col-span-6">
                 <p className="text-[0.98rem] leading-7 text-muted">
                   {service.description}
                 </p>
               </div>
-              <div className="md:col-span-3">
-                <ul className="flex flex-wrap gap-x-3 gap-y-1 md:justify-end">
-                  {/* Tags would go here, using service description as context */}
-                  {service.description.split(" ").slice(0, 3).map((tag, i) => (
-                    <li
-                      key={i}
-                      className="font-mono text-xs tracking-wide text-muted"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
+              <div className="md:col-span-1 md:justify-self-end">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-fg transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-accent group-hover:text-accent">
+                  <ArrowIcon />
+                </span>
               </div>
             </div>
           ))}
@@ -249,7 +235,12 @@ function AboutMeSection() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-7 md:col-start-6">
             <div className="space-y-5 text-[1.02rem] leading-8 text-muted">
-              <p className="label mb-4">I'm interested in the intersection of design and technology. I enjoy understanding how people interact with digital products and turning those insights into interfaces that are intuitive, functional, and thoughtfully crafted.</p>
+              <p className="text-[1.02rem] leading-8 text-muted">
+                I&apos;m interested in the intersection of design and
+                technology. I enjoy understanding how people interact with
+                digital products and turning those insights into interfaces
+                that are intuitive, functional, and thoughtfully crafted.
+              </p>
               <div className="mt-10">
                 <p className="label mb-4">What I work with</p>
                 <ul className="flex flex-wrap gap-2">
@@ -326,7 +317,7 @@ function ContactSection() {
       <div className="container-shell section-pad">
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <p className="label mb-4">04 / Contact</p>
+              <p className="label mb-4">Contact</p>
             <h2 className="max-w-2xl text-4xl leading-tight text-fg sm:text-5xl">
               Let&apos;s make something
               <span className="text-accent"> meaningful.</span>
@@ -381,7 +372,7 @@ export default function Home() {
               </p>
               <div className="reveal reveal-delay-3 mt-10 flex flex-wrap items-center gap-4">
                 <a
-                  href="#work"
+                  href="#works"
                   className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
                 >
                   See my work
