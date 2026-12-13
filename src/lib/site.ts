@@ -6,9 +6,9 @@ export const site = {
   availability: "Open for new opportunities",
   email: "putra@pptra.id",
   socials: [
-    { label: "GitHub", href: "https://github.com/putra" },
+    { label: "GitHub", href: "https://github.com/putzhl-hans" },
     { label: "Instagram", href: "https://instagram.com/putra" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/putra" },
+    { label: "LinkedIn", href: "https://linkedin.com/in/putzhl-hans" },
     { label: "Behance", href: "https://behance.net/putra" },
   ],
   about: [
@@ -24,6 +24,30 @@ export const site = {
     "Vite",
     "Design Systems",
   ],
+  services: [
+    {
+      id: "01",
+      title: "UI/UX Design",
+      description:
+        "Interface design, user experience thinking, wireframing, prototyping, responsive design.",
+    },
+    {
+      id: "02",
+      title: "Frontend Development",
+      description:
+        "React development, component-based architecture, responsive implementation, UI development.",
+    },
+    {
+      id: "03",
+      title: "Design to Development",
+      description:
+        "Figma to code, design consistency, interaction implementation, interface refinement.",
+    },
+  ],
+  personalStatement: {
+    headline: "Obsessed with how things feel, not just how they look.",
+    body: "I enjoy exploring the intersection of design and technology, turning ideas into thoughtful and functional digital experiences.",
+  },
   projects: [
     {
       title: "SaaS Dashboard Concept",
@@ -50,14 +74,7 @@ export const site = {
       year: "2025",
     },
   ],
-  experience: [
-    {
-      role: "Siswa SMK Kelas 11",
-      place: "Jurusan Rekayasa Perangkat Lunak (RPL)",
-      period: "2024 — Present",
-      note: "Focusing on UI/UX design and frontend development skills.",
-    },
-  ],
+  testimonialsEnabled: false,
+  experience: [],
 };
-
 export type Site = typeof site;
