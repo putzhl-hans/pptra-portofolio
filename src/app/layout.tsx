@@ -13,15 +13,31 @@ const themeScript = `
 `;
 
 export const metadata: Metadata = {
-  title: "Your Name — Portfolio",
+  title: "Pptra — UI/UX Designer & Frontend Developer",
   description:
-    "Personal portfolio showcasing selected work, skills, and ways to get in touch.",
-  metadataBase: new URL("https://example.com"),
+    "UI/UX Designer & Frontend Developer based in Indonesia. I don't learn to collect answers. I learn to ask better questions.",
+  metadataBase: new URL("https://pptra.id"),
   openGraph: {
-    title: "Your Name — Portfolio",
+    title: "Pptra — UI/UX Designer & Frontend Developer",
     description:
-      "Personal portfolio showcasing selected work, skills, and ways to get in touch.",
+      "UI/UX Designer & Frontend Developer based in Indonesia. I don't learn to collect answers. I learn to ask better questions.",
     type: "website",
+    url: "https://pptra.id",
+    images: [
+      {
+        url: "/assets/images/okok.jpeg",
+        width: 800,
+        height: 800,
+        alt: "Putra profile photo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pptra — UI/UX Designer & Frontend Developer",
+    description:
+      "UI/UX Designer & Frontend Developer based in Indonesia. I don't learn to collect answers. I learn to ask better questions.",
+    images: ["/assets/images/okok.jpeg"],
   },
   icons: {
     icon: "/icon.svg",
