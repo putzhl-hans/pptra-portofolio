@@ -50,46 +50,35 @@ function SectionHeading({
 function HeroSection() {
   return (
     <section id="hero" className="relative bg-[var(--bg)] overflow-hidden min-h-[260px]">
-      <div className="absolute inset-0 reveal">
-        <div className="container-shell flex flex-col md:flex-row md:items-end md:justify-between py-8 md:py-12 gap-4">
-          <div className="w-full md:w-max reveal">
-            <a
-              href="#top"
-              className="font-display text-[1.35rem] tracking-tight text-fg transition-colors hover:text-accent mb-4 block md:inline-block"
-              aria-label={`${site.name} home`}
-            >
-              {site.name.split(" ")[0].toLowerCase()}
-              <span className="text-accent">.</span>
-            </a>
+      <div className="container-shell reveal flex flex-col md:flex-row md:items-end md:justify-between py-8 md:py-12 gap-4">
+        <div className="w-full md:w-max reveal">
+          <h1 className="type-hero-name">
+            {site.name}
+          </h1>
+          <p className="type-hero-role">
+            {site.role}
+          </p>
+        </div>
 
-            <h1 className="type-hero-name">
-              {site.name}
-            </h1>
-            <p className="type-hero-role">
-              {site.role}
-            </p>
+        <div className="flex flex-col md:flex-row items-end gap-4 reveal reveal-delay-1">
+          <div className="relative w-24 h-24 rounded-full overflow-hidden border border-[var(--line)]">
+            <img
+              src="/assets/images/avatar.jpg"
+              alt="Putra avatar"
+              className="w-full h-full object-cover"
+            />
           </div>
 
-          <div className="flex flex-col md:flex-row items-end gap-4 reveal reveal-delay-1">
-            <div className="relative w-24 h-24 rounded-full overflow-hidden border border-[var(--line)]">
-              <img
-                src="/assets/images/avatar.png"
-                alt="Putra avatar"
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <div className="text-center md:text-left">
-              <p className="text-base md:text-lg text-[var(--muted)] mb-2">
-                {site.role}
-              </p>
-              <p className="text-sm md:text-base text-[var(--fg)]">
-                {site.location}
-              </p>
-              <p className="text-sm md:text-base font-medium text-[var(--fg)]">
-                {site.availability}
-              </p>
-            </div>
+          <div className="text-center md:text-left">
+            <p className="text-base md:text-lg text-[var(--muted)] mb-2">
+              {site.role}
+            </p>
+            <p className="text-sm md:text-base text-[var(--fg)]">
+              {site.location}
+            </p>
+            <p className="text-sm md:text-base font-medium text-[var(--fg)]">
+              {site.availability}
+            </p>
           </div>
         </div>
       </div>
@@ -110,7 +99,7 @@ function HeroSection() {
 }
 
 // ----- Services + Personal Statement Section (02-services-and-personal-statement.jpeg: 414×337) -----
-// Reference: 3 numbered service items stacked vertically with 1px divider lines (:
+// Reference: 3 numbered service items stacked vertically with 1px divider lines (--
 // between them, then personal statement + avatar below.
 function ServicesPersonalSection() {
   return (
