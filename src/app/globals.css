@@ -1,3 +1,6 @@
+/* ============================================================
+   Design Tokens
+   ============================================================ */
 :root {
   --bg: #050505;
   --bg-elev: #111111;
@@ -5,101 +8,36 @@
   --muted: #A1A1AA;
   --line: #333333;
   --accent: #FFFFFF;
+  --font-display: "Space Grotesk";
+  --font-body: "Inter";
 }
 
+/* ============================================================
+   Font Definitions
+   ============================================================ */
 @font-face {
   font-family: "Space Grotesk";
   font-weight: 400 700;
   font-style: normal;
-  src: local("Space Grotesk Regular"), local("SpaceGrotesk-Regular"), url("/assets/fonts/Space_Grotesk/SpaceGrotesk-Regular.ttf") format("ttf");
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  font-weight: 600 700;
-  font-style: normal;
-  src: local("Space Grotesk SemiBold"), local("SpaceGrotesk-SemiBold"), url("/assets/fonts/Space_Grotesk/SpaceGrotesk-SemiBold.ttf") format("ttf");
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  font-weight: 500 500;
-  font-style: normal;
-  src: local("Space Grotesk Medium"), local("SpaceGrotesk-Medium"), url("/assets/fonts/Space_Grotesk/SpaceGrotesk-Medium.ttf") format("ttf");
+  src: url("/assets/fonts/space-grotesk/SpaceGrotesk-VariableFont_wght.ttf") format("ttf");
 }
 
 @font-face {
   font-family: "Inter";
-  font-weight: 400 500;
+  font-weight: 200 900;
   font-style: normal;
-  src: local("Inter Regular"), local("Inter-Regular"), url("/assets/fonts/Inter/Inter-Regular.ttf") format("ttf");
+  src: url("/assets/fonts/inter/Inter-Variable.ttf") format("ttf");
 }
 
 @font-face {
   font-family: "Inter";
-  font-weight: 500 600;
-  font-style: normal;
-  src: local("Inter Medium"), local("Inter-Medium"), url("/assets/fonts/Inter/Inter-Medium.ttf") format("ttf");
-}
-
-@font-face {
-  font-family: "Inter";
-  font-weight: 400;
   font-style: italic;
-  src: local("Inter Italic"), local("Inter-Italic"), url("/assets/fonts/Inter/Inter-Italic.ttf") format("ttf");
+  src: url("/assets/fonts/inter/Inter-Italic-Variable.ttf") format("ttf");
 }
 
-:root {
-  --bg: #050505;
-  --bg-elev: #111111;
-  --fg: #FFFFFF;
-  --muted: #A1A1AA;
-  --line: #333333;
-  --accent: #FFFFFF;
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  font-weight: 400 700;
-  font-style: normal;
-  src: local("Space Grotesk Regular"), local("SpaceGrotesk-Regular"), url("/assets/fonts/Space_Grotesk/SpaceGrotesk-Regular.ttf") format("ttf");
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  font-weight: 600 700;
-  font-style: normal;
-  src: local("Space Grotesk SemiBold"), local("SpaceGrotesk-SemiBold"), url("/assets/fonts/Space_Grotesk/SpaceGrotesk-SemiBold.ttf") format("ttf");
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  font-weight: 500 500;
-  font-style: normal;
-  src: local("Space Grotesk Medium"), local("SpaceGrotesk-Medium"), url("/assets/fonts/Space_Grotesk/SpaceGrotesk-Medium.ttf") format("ttf");
-}
-
-@font-face {
-  font-family: "Inter";
-  font-weight: 400 500;
-  font-style: normal;
-  src: local("Inter Regular"), local("Inter-Regular"), url("/assets/fonts/Inter/Inter-Regular.ttf") format("ttf");
-}
-
-@font-face {
-  font-family: "Inter";
-  font-weight: 500 600;
-  font-style: normal;
-  src: local("Inter Medium"), local("Inter-Medium"), url("/assets/fonts/Inter/Inter-Medium.ttf") format("ttf");
-}
-
-@font-face {
-  font-family: "Inter";
-  font-weight: 400;
-  font-style: italic;
-  src: local("Inter Italic"), local("Inter-Italic"), url("/assets/fonts/Inter/Inter-Italic.ttf") format("ttf");
-}
-
+/* ============================================================
+   Theme
+   ============================================================ */
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-elev: var(--bg-elev);
@@ -107,10 +45,13 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --font-display: "Space Grotesk";
-  --font-body: "Inter";
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
 }
 
+/* ============================================================
+   Base
+   ============================================================ */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -152,6 +93,9 @@
   }
 }
 
+/* ============================================================
+   Utilities
+   ============================================================ */
 @layer utilities {
   .container-shell {
     margin-inline: auto;
@@ -185,42 +129,19 @@
 .reveal {
   animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-
-.reveal-delay-1 {
-  animation-delay: 0.1s;
-}
-.reveal-delay-2 {
-  animation-delay: 0.2s;
-}
-.reveal-delay-3 {
-  animation-delay: 0.32s;
-}
-.reveal-delay-4 {
-  animation-delay: 0.44s;
-}
+.reveal-delay-1 { animation-delay: 0.1s; }
+.reveal-delay-2 { animation-delay: 0.2s; }
+.reveal-delay-3 { animation-delay: 0.32s; }
+.reveal-delay-4 { animation-delay: 0.44s; }
 
 @keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal,
-  .reveal-delay-1,
-  .reveal-delay-2,
-  .reveal-delay-3,
-  .reveal-delay-4 {
-    animation: none;
-  }
+  html { scroll-behavior: auto; }
+  .reveal, .reveal-delay-1, .reveal-delay-2, .reveal-delay-3, .reveal-delay-4 { animation: none; }
 }
 
 @media (min-width: 640px) {
@@ -229,14 +150,12 @@
   .reveal-delay-3 { animation-delay: 0.32s; }
   .reveal-delay-4 { animation-delay: 0.44s; }
 }
-
 @media (min-width: 768px) {
   .reveal-delay-1 { animation-delay: 0.1s; }
   .reveal-delay-2 { animation-delay: 0.2s; }
   .reveal-delay-3 { animation-delay: 0.32s; }
   .reveal-delay-4 { animation-delay: 0.44s; }
 }
-
 @media (min-width: 1024px) {
   .reveal-delay-1 { animation-delay: 0.1s; }
   .reveal-delay-2 { animation-delay: 0.2s; }
@@ -272,4 +191,69 @@ select {
   :root {
     --font-size: clamp(1rem, 2vw, 1.5rem);
   }
+}
+/* ============================================================
+   Typographic Scale (from design brief)
+   ============================================================ */
+.type-hero-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  font-size: clamp(3.25rem, 6.5vw + 1rem, 7.5rem);
+}
+
+.type-hero-role {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  font-size: clamp(1.0625rem, 1.3vw + 0.7rem, 1.875rem);
+}
+
+.type-section-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  font-size: clamp(1.75rem, 2.6vw + 1rem, 3.25rem);
+}
+
+.type-statement {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  font-size: clamp(1.1875rem, 1.4vw + 0.85rem, 1.875rem);
+}
+
+.type-item-title {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  font-size: clamp(1rem, 1vw + 0.75rem, 1.375rem);
+}
+
+.type-number {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.35;
+  font-size: clamp(0.75rem, 0.3vw + 0.7rem, 0.9375rem);
+  color: var(--muted);
+}
+
+.type-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.62;
+  font-size: clamp(0.8125rem, 0.4vw + 0.7rem, 1rem);
+}
+
+.type-nav {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  font-size: clamp(0.75rem, 0.3vw + 0.7rem, 0.9375rem);
 }
