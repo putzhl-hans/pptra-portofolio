@@ -30,7 +30,7 @@ export function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                className="transition-colors hover:text-fg"
+                className="relative decoration-line decoration-[var(--line)] transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
               >
                 {item.label}
               </a>
@@ -47,7 +47,7 @@ export function Header() {
           <a
             key={item.href}
             href={item.href}
-            className="whitespace-nowrap transition-colors hover:text-fg"
+            className="relative decoration-line decoration-[var(--line)] transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
           >
             {item.label}
           </a>
