@@ -50,75 +50,19 @@ export const site = {
   },
   projects: [
     {
-      title: "SaaS Dashboard Concept",
+      title: "Mupa V0.1",
       description:
-        "A dashboard concept for a SaaS platform focusing on clean data visualization and intuitive workflow.",
-      tags: ["Figma", "React", "TypeScript"],
-      href: "https://example.com",
-      year: "2026",
-    },
-    {
-      title: "Mobile Application Design",
-      description:
-        "A mobile app design concept exploring user onboarding and interaction patterns.",
-      tags: ["Figma", "UI Design"],
-      href: "https://example.com",
-      year: "2025",
-    },
-    {
-      title: "Digital Product Landing Page",
-      description:
-        "A landing page design for a digital product showcasing features and value proposition.",
-      tags: ["Figma", "HTML", "CSS"],
-      href: "https://example.com",
-      year: "2025",
-    },
-    {
-      title: "Brand Identity System",
-      description:
-        "Complete brand identity including logo, typography, color palette, and style guide.",
-      tags: ["Figma", "Adobe Illustrator"],
-      href: "https://example.com",
+        "Personal AI agent with long-term memory, tool-calling, project/task management, and a permission system requiring explicit confirmation for data writes.",
+      tags: ["AI", "Next.js", "SQLite", "Tool-calling", "Permission System"],
+      href: "https://github.com/putzhl-hans/nexus",
       year: "2024",
     },
     {
-      title: "Workflow Automation Tool",
+      title: "Tracking App",
       description:
-        "Internal tool for automating repetitive design-to-development handoff processes.",
-      tags: ["Figma", "React", "Node.js"],
-      href: "https://example.com",
-      year: "2024",
-    },
-    {
-      title: "Dark Mode Admin Dashboard",
-      description:
-        "SaaS admin dashboard with dark theme, advanced data tables, and role-based access.",
-      tags: ["React", "TypeScript", "Tailwind"],
-      href: "https://example.com",
-      year: "2024",
-    },
-    {
-      title: "E-commerce Mobile App",
-      description:
-        "Customer-facing mobile app for an online store with product browsing, cart, and checkout.",
-      tags: ["Figma", "React Native"],
-      href: "https://example.com",
-      year: "2023",
-    },
-    {
-      title: "Portfolio Website",
-      description:
-        "My personal portfolio showcasing selected work, skills, and ways to get in touch.",
-      tags: ["Next.js", "React", "Tailwind"],
-      href: "https://example.com",
-      year: "2026",
-    },
-    {
-      title: "Typography Blog",
-      description:
-        "Blog platform focused on typographic exploration and variable font experiments.",
-      tags: ["Markdown", "CSS", "Variable Fonts"],
-      href: "https://example.com",
+        "Application for tracking projects, tasks, and progress with a simple, intuitive interface.",
+      tags: ["React", "TypeScript", "Tracking", "Task Management"],
+      href: "https://github.com/putzhl-hans/tracking-app",
       year: "2023",
     },
   ],
