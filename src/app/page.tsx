@@ -1,5 +1,24 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { Header } from "@/components/header";
 import { site } from "@/lib/site";
+
+function useScrollFade() {
+  const [opacity, setOpacity] = useState(1);
+  useEffect(() => {
+    const updateOpacity = () => {
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress = window.scrollY / docHeight;
+      setOpacity(progress > 0.95 ? 0 : 1);
+    };
+    updateOpacity(); // initial position
+    window.addEventListener("scroll", updateOpacity, { passive: true });
+    return () => window.removeEventListener("scroll", updateOpacity);
+  }, []);
+  return opacity;
+}
 
 function ArrowIcon({ className = "" }: { className?: string }) {
   return (
@@ -35,12 +54,10 @@ function SectionHeading({
     <div className="mb-6 grid gap-4 md:grid-cols-12 md:gap-6">
       <div className="md:col-span-4">
         <p className="uppercase text-xs tracking-wider text-muted mb-2">{index}</p>
-        <h2 className="text-2xl font-display font-bold leading-tight text-fg sm:text-3xl">{title}</h2>
+        <h2 className="type-section-heading">{title}</h2>
       </div>
       {intro ? (
-        <p className="max-w-xl text-base leading-relaxed text-muted md:col-span-7 md:col-start-6">
-          {intro}
-        </p>
+        <p className="type-body max-w-xl">{intro}</p>
       ) : null}
     </div>
   );
@@ -50,8 +67,8 @@ function SectionHeading({
 function HeroSection() {
   return (
     <section id="hero" className="relative bg-[var(--bg)] overflow-hidden min-h-[260px]">
-      <div className="container-shell reveal flex flex-col md:flex-row md:items-end md:justify-between py-8 md:py-12 gap-4">
-        <div className="w-full md:w-max reveal">
+      <div className="container-shell reveal grid grid-cols-12 gap-4 md:gap-6 items-end py-8 md:py-12">
+        <div className="col-span-7 md:col-span-6 reveal">
           <h1 className="type-hero-name">
             {site.name}
           </h1>
@@ -60,8 +77,8 @@ function HeroSection() {
           </p>
         </div>
 
-        <div className="flex flex-col md:flex-row items-end gap-4 reveal reveal-delay-1">
-          <div className="relative w-24 h-24 rounded-full overflow-hidden border border-[var(--line)]">
+        <div className="col-span-5 md:col-span-6 flex flex-col gap-3 reveal reveal-delay-1">
+          <div className="flex-shrink-0 relative w-20 h-20 rounded-full overflow-hidden border border-[var(--line)]">
             <img
               src="/assets/images/avatar.jpg"
               alt="Putra avatar"
@@ -69,16 +86,25 @@ function HeroSection() {
             />
           </div>
 
-          <div className="text-center md:text-left">
-            <p className="text-base md:text-lg text-[var(--muted)] mb-2">
-              {site.role}
-            </p>
-            <p className="text-sm md:text-base text-[var(--fg)]">
-              {site.location}
-            </p>
-            <p className="text-sm md:text-base font-medium text-[var(--fg)]">
-              {site.availability}
-            </p>
+          <p className="type-hero-role font-medium truncate">
+            {site.role}
+          </p>
+          <p className="type-body text-sm line-clamp-2">
+            {site.location}
+          </p>
+          <p className="type-body text-sm line-clamp-2">
+            {site.availability}
+          </p>
+        </div>
+
+        <div className="col-span-12 md:col-span-6 md:order-2 flex flex-col gap-4 reveal reveal-delay-2">
+          <div>
+            <a
+              href="#projects"
+              className="inline-block rounded-full border border-[var(--accent)] px-4 py-2.5 text-sm font-medium text-[var(--accent)] hover:text-[var(--bg)] hover:bg-[var(--accent)] transition-colors"
+            >
+              View Work
+            </a>
           </div>
         </div>
       </div>
@@ -88,7 +114,7 @@ function HeroSection() {
         {["Figma", "React", "TypeScript", "JavaScript", "Git", "Vite"].map((tool, i) => (
           <span
             key={i}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-3 py-1.5 text-sm text-[var(--fg)]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-3 py-1.5 text-sm text-[var(--fg)] hover:bg-[color-mix(in srgb,var(--bg-elev)_90%,transparent)] transition-colors"
           >
             {tool}
           </span>
@@ -99,8 +125,7 @@ function HeroSection() {
 }
 
 // ----- Services + Personal Statement Section (02-services-and-personal-statement.jpeg: 414×337) -----
-// Reference: 3 numbered service items stacked vertically with 1px divider lines (--
-// between them, then personal statement + avatar below.
+// Reference: 3 numbered service items stacked vertically with 1px divider lines between them,
 function ServicesPersonalSection() {
   return (
     <section id="services-personal" className="hairline border-t">
@@ -110,17 +135,17 @@ function ServicesPersonalSection() {
           {site.services.map((service, i) => (
             <div
               key={service.id}
-              className="group grid gap-2 border-t border-[var(--line)] py-3 transition-colors hover:bg-[var(--bg-elev)]"
+              className="group rounded-border grid gap-2 border-b border-[var(--line)]/60 py-3 transition-colors hover:bg-[var(--bg-elev)]"
             >
-              <div className="text-center">
-                <span className="font-mono text-sm text-[var(--muted)]">
+              <div className="text-left md:text-left">
+                <span className="font-mono text-xs tracking-wider text-[var(--muted)]">
                   {service.id}/
                 </span>
-                <h3 className="mt-1 text-xl font-display font-bold text-[var(--fg)]">
+                <h3 className="mt-0.5 text-sm font-display font-bold leading-tight tracking-[-0.02em] text-[var(--fg)]">
                   {service.title}
                 </h3>
               </div>
-              <p className="mt-1 text-base leading-relaxed text-[var(--muted)]">
+              <p className="mt-1.5 text-sm leading-relaxed tracking-[-0.02em] text-[var(--muted)]">
                 {service.description}
               </p>
             </div>
@@ -128,25 +153,15 @@ function ServicesPersonalSection() {
         </div>
 
         {/* Personal statement with avatar below the services */}
-        <div className="mt-8 grid gap-4 md:grid-cols-2 md:gap-8">
+        <div className="mt-6 grid gap-4 md:gap-8">
           <div>
-            <p className="uppercase text-xs tracking-wider text-muted mb-4">Personal Statement</p>
-            <h2 className="text-3xl font-display font-bold leading-tight text-[var(--fg)] sm:text-4xl">
+            <p className="uppercase text-xs tracking-wider text-muted mb-2">Personal Statement</p>
+            <h2 className="type-statement mt-1.5">
               {site.personalStatement.headline}
             </h2>
-            <p className="text-base leading-relaxed text-[var(--muted)]">
+            <p className="type-body mt-2 max-w-xl">
               {site.personalStatement.body}
             </p>
-          </div>
-          <div className="hairline max-w-xs space-y-4 pt-6 text-sm">
-            <div>
-              <p className="uppercase text-xs tracking-wider text-muted mb-2">Location</p>
-              <p className="text-[var(--fg)]">{site.location}</p>
-            </div>
-            <div>
-              <p className="uppercase text-xs tracking-wider text-muted mb-2">Focus</p>
-              <p className="text-[var(--fg)]">Design, web, and thoughtful details</p>
-            </div>
           </div>
         </div>
       </div>
@@ -156,6 +171,8 @@ function ServicesPersonalSection() {
 
 // ----- Contact Section (contact.jpeg: 414×312, two halves) -----
 function ContactSection() {
+  const [isCopied, setIsCopied] = useState(false);
+
   return (
     <section id="contact" className="hairline border-t">
       <div className="container-shell section-pad">
@@ -163,22 +180,31 @@ function ContactSection() {
           <div className="md:col-span-7 reveal">
             <p className="uppercase text-xs tracking-wider text-muted mb-4">Contact</p>
             <h2 className="text-3xl font-display font-bold leading-tight text-[var(--fg)] sm:text-4xl">
-              Let's make something
+              Let&#39;s make something
               <span className="text-[var(--accent)]"> meaningful.</span>
             </h2>
             <p className="mt-6 text-base leading-relaxed text-[var(--muted)]">
               Have a project in mind, an opportunity, or just want to say hi?
               My inbox is always open.
             </p>
-            <p className="mt-8 text-sm text-[var(--accent)]">
+            <div className="mt-8 text-sm text-[var(--accent)]">
               Contact form not connected to backend — email me directly at{" "}
-              <a
-                href={`mailto:${site.email}`}
-                className="underline decoration-line underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-              >
-                {site.email}
-              </a>
-            </p>
+              <div className="flex items-center gap-2">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="underline decoration-line underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                >
+                  {site.email}
+                </a>
+                <button
+                  onClick={() => setIsCopied(true)}
+                  className="rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-2.5 py-1.5 text-xs text-[var(--muted)] hover:bg-[var(--bg-elev)/80] transition-colors cursor-pointer"
+                  title="Copy email"
+                >
+                  {isCopied ? "Copied!" : "Copy"}
+                </button>
+              </div>
+            </div>
           </div>
           <div className="md:col-span-5 md:justify-self-end reveal reveal-delay-1">
             <a
@@ -195,56 +221,65 @@ function ContactSection() {
   );
 }
 
-// ----- Selected Works / Projects Section (latest-projects.jpeg: 414×504, 3-column grid) -----
-function SelectedWorksSection() {
+// ----- Projects Section -----
+function ProjectsSection() {
   return (
-    <section id="works" className="hairline border-t">
+    <section id="projects" className="hairline border-t">
       <div className="container-shell section-pad">
         <SectionHeading
-          index="04 / Selected Works"
-          title="Selected projects"
-          intro="A few things I've worked on. Replace these with your own projects, links, and stories."
+          index="06 / Projects"
+          title="Selected Projects"
         />
-        <div className="grid gap-4 md:grid-cols-3 md:gap-6">
+        <div className="grid gap-6 md:grid-cols-1 md:gap-8">
           {site.projects.map((project, i) => (
-            <article
+            <div
               key={project.title}
-              className="group grid gap-4 border-t border-[var(--line)] py-7 transition-colors hover:bg-[var(--bg-elev)]"
+              className="group rounded-border border border-[var(--line)]/40 bg-[var(--bg-elev)] p-6 transition-colors hover:border-[var(--line)] hover:bg-[var(--bg-elev)/80]"
             >
-              <div className="md:text-left">
-                <span className="font-mono text-sm text-[var(--muted)]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-2 text-xl font-display font-bold text-[var(--fg)]">
-                  {project.title}
-                  <ArrowIcon className="text-[var(--muted)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
-                </h3>
-                <p className="mt-2 font-mono text-xs tracking-wide text-[var(--muted)]">
-                  {project.year}
-                </p>
-              </div>
-              <div className="mt-4 md:mt-0">
-                <p className="text-[0.98rem] leading-relaxed text-[var(--muted)]">
-                  {project.description}
-                </p>
-              </div>
-              <div className="mt-4 grid gap-x-2 gap-y-1 md:justify-end">
-                {project.tags.map((tag) => (
-                  <li
+              <h3 className="text-lg font-display font-bold leading-tight tracking-[-0.02em] text-[var(--fg)] mb-3">
+                {project.title}
+              </h3>
+              <p className="type-body text-sm leading-relaxed mb-5">
+                {project.description}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {project.tags.map((tag, j) => (
+                  <span
                     key={tag}
-                    className="font-mono text-xs tracking-wide text-[var(--muted)]"
+                    className="inline-flex items-center gap-0.5 rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1.5 text-xs text-[var(--fg)] hover:bg-[var(--bg-elev)] transition-colors"
                   >
                     {tag}
-                  </li>
+                  </span>
                 ))}
               </div>
-            </article>
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="mt-4 inline-flex gap-2 text-sm font-medium rounded-full border border-[var(--line)]/40 bg-[var(--bg-elev)] px-4 py-2.5 text-[var(--accent)] hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors"
+              >
+                View on GitHub
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 3h14v2H5V3m3 4h8v2h-8V7m3 4h8v2h-8v-2m-3 8V19h2v-2H8v2z"
+                  />
+                </svg>
+              </a>
+            </div>
           ))}
         </div>
       </div>
     </section>
   );
 }
+
+// (smooth scroll handled inline in hero/contact CTA clicks)
 
 // ----- About Me Section -----
 function AboutMeSection() {
@@ -254,20 +289,22 @@ function AboutMeSection() {
         <SectionHeading
           index="05 / About Me"
           title="About Me"
-          intro="A simple snapshot of your journey. Edit or remove this section if you don't need it."
         />
-        <div className="grid gap-6 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-7 md:col-start-6 reveal">
-            <p className="text-[var(--muted)] leading-relaxed">
-              I'm interested in the intersection of design and technology. I enjoy understanding how people interact with digital products and turning those insights into interfaces that are intuitive, functional, and thoughtfully crafted.
+        <div className="grid gap-4 md:grid-cols-12 md:gap-8">
+          <div className="md:col-span-8 md:col-start-1 reveal">
+            <p className="text-[var(--muted)] leading-relaxed max-w-xl">
+              I&#39;m Putra, a UI/UX Designer &amp; Frontend Developer based in Indonesia. I&#39;m interested in the intersection of design and technology, enjoying how people interact with digital products and turning those insights into intuitive, functional, and thoughtfully crafted interfaces.
             </p>
-            <div className="mt-6">
-              <p className="uppercase text-xs tracking-wider text-muted mb-4">What I work with</p>
+            <p className="mt-4 text-[var(--muted)] leading-relaxed max-w-xl">
+              What drives me is curiosity—understanding not just how an interface looks, but why it feels effortless to use and how it works under the hood. Lately, I’ve been exploring modern web apps and AI-assisted tools, bridging clean visual design with practical frontend engineering.
+            </p>
+            <div className="mt-8">
+              <p className="uppercase text-xs tracking-wider text-muted mb-2">What I work with</p>
               <ul className="flex flex-wrap gap-2">
                 {site.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="rounded-full border border-[var(--line)] bg-[var(--bg-elev)]/70 px-4 py-2 text-sm text-[var(--fg)]"
+                    className="rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-4 py-2 text-sm text-[var(--fg)] hover:bg-[var(--bg-elev)/80] transition-colors"
                   >
                     {skill}
                   </li>
@@ -275,15 +312,22 @@ function AboutMeSection() {
               </ul>
             </div>
           </div>
-          <div className="md:col-span-5 md:justify-self-end reveal">
-            <div className="hairline max-w-xs space-y-4 pt-6 text-sm">
+          <div className="md:col-span-4 reveal">
+            <div className="hairline space-y-4 pt-4 text-sm">
+              <div className="aspect-[4/5] rounded-2xl border border-[var(--line)]/40 overflow-hidden bg-[var(--bg-elev)] mb-4">
+                <img
+                  src="/assets/images/okok.jpeg"
+                  alt="Putra personal photo"
+                  className="w-full h-full object-cover object-right-bottom"
+                />
+              </div>
               <div>
                 <p className="uppercase text-xs tracking-wider text-muted mb-2">Location</p>
                 <p className="text-[var(--fg)]">{site.location}</p>
               </div>
               <div>
                 <p className="uppercase text-xs tracking-wider text-muted mb-2">Focus</p>
-                <p className="text-[var(--fg)]">Design, web, and thoughtful details</p>
+                <p className="text-[var(--fg)]">Web Apps & AI</p>
               </div>
             </div>
           </div>
@@ -294,14 +338,18 @@ function AboutMeSection() {
 }
 
 export default function Home() {
+  const opacity = useScrollFade();
+
   return (
     <div id="top" className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       <Header />
-      <HeroSection />
-      <ServicesPersonalSection />
-      <ContactSection />
-      <SelectedWorksSection />
-      <AboutMeSection />
+      <main className="container-shell py-8 md:py-12">
+        <HeroSection />
+        <ServicesPersonalSection />
+        <AboutMeSection />
+        <ProjectsSection />
+        <ContactSection />
+      </main>
       <footer className="border-t border-[var(--line)]">
         <div className="container-shell flex flex-col gap-6 py-8 md:flex-row md:items-end md:justify-between">
           <div>
@@ -330,6 +378,11 @@ export default function Home() {
           </ul>
         </div>
       </footer>
+
+      <div
+        className="fixed inset-x-0 bottom-0 h-20 sm:h-28 pointer-events-none z-20 transition-opacity duration-300 bg-gradient-to-t from-[var(--bg)] via-[var(--bg-elev)_75%] to-transparent opacity-90"
+        style={{ opacity }}
+      />
     </div>
   );
 }

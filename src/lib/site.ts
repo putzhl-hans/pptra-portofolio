@@ -1,18 +1,16 @@
 export const site = {
   name: "Pptra",
-  role: "UI/UX Designer & Frontend Developer",
-  tagline: "Building thoughtful digital experiences through design and technology.",
+  role: "UI/UX Designer\nFrontend Developer",
+  tagline: "I don't learn to collect answers. I learn to ask better questions.",
   location: "Indonesia",
   availability: "Open for new opportunities",
-  email: "putra@pptra.id",
+  email: "putrapjaa1@gmail.com",
   socials: [
     { label: "GitHub", href: "https://github.com/putzhl-hans" },
-    { label: "Instagram", href: "https://instagram.com/putra" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/putzhl-hans" },
-    { label: "Behance", href: "https://behance.net/putra" },
+    { label: "Instagram", href: "https://www.instagram.com/nupocc_" },
   ],
   about: [
-    "I'm interested in the intersection of design and technology. I enjoy understanding how people interact with digital products and turning those insights into interfaces that are intuitive, functional, and thoughtfully crafted.",
+    "I don't learn to collect answers.\nI learn to ask better questions.\nI build to understand, and stay curious to discover what's next.",
   ],
   skills: [
     "UI/UX Design",
@@ -27,26 +25,27 @@ export const site = {
   services: [
     {
       id: "01",
-      title: "UI/UX Design",
+      title: "AI & Intelligent Systems",
       description:
-        "Interface design, user experience thinking, wireframing, prototyping, responsive design.",
+        "AI agents with long-term memory, tool-calling, permission systems, and autonomous decision-making.",
     },
     {
       id: "02",
-      title: "Frontend Development",
+      title: "React & Task Management",
       description:
-        "React development, component-based architecture, responsive implementation, UI development.",
+        "Component-based tracking apps, project workflows, and task automation with React and TypeScript.",
     },
     {
       id: "03",
-      title: "Design to Development",
+      title: "Full-Stack Web Development",
       description:
-        "Figma to code, design consistency, interaction implementation, interface refinement.",
+        "TypeScript-powered web applications bridging design systems, frontend architecture, and backend integration.",
     },
   ],
   personalStatement: {
-    headline: "Obsessed with how things feel, not just how they look.",
-    body: "I enjoy exploring the intersection of design and technology, turning ideas into thoughtful and functional digital experiences.",
+    headline: "I build to understand, and stay curious to discover what's next.",
+    body:
+      "I enjoy exploring the intersection of design and technology, turning ideas into thoughtful and functional digital experiences.",
   },
   projects: [
     {

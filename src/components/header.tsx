@@ -3,8 +3,6 @@ import { ThemeToggle } from "./theme-toggle";
 
 const nav = [
   { label: "About", href: "#about" },
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -17,8 +15,7 @@ export function Header() {
           className="font-display text-[1.35rem] tracking-tight text-fg transition-colors hover:text-accent"
           aria-label={`${site.name} home`}
         >
-          {site.name.split(" ")[0].toLowerCase()}
-          <span className="text-accent">.</span>
+          {site.name}
         </a>
 
         <div className="flex items-center gap-5">
